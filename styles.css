@@ -135,7 +135,9 @@ a:hover {
 }
 
 .haeuschen-photo {
-  width: 100%;
+  width: min(100%, 420px);
+  height: auto;
+  display: block;
   border-radius: 0.9rem;
   border: 1px solid var(--stroke);
   box-shadow: 0 10px 24px rgba(145, 92, 190, 0.12);

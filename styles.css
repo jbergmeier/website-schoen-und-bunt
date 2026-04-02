@@ -28,8 +28,7 @@ body {
 h1,
 h2,
 h3,
-h4,
-.brand-mark {
+h4 {
   font-family: "Sora", sans-serif;
   letter-spacing: -0.02em;
 }
@@ -45,25 +44,6 @@ a:hover {
 
 .hero-wrap {
   position: relative;
-}
-
-.navbar .nav-link {
-  color: #4d4d4d;
-  font-weight: 600;
-}
-
-.navbar .nav-link:hover {
-  color: #111;
-}
-
-.brand-mark {
-  display: inline-block;
-}
-
-.brand-logo {
-  width: 150px;
-  height: auto;
-  display: block;
 }
 
 .eyebrow {

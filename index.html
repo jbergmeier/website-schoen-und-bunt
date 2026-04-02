@@ -8,6 +8,8 @@
       name="description"
       content="Schön & Bunt - das Kreativhaus am Wendehammer in Hamm Berge. Entdecke live unsere neuesten Instagram-Posts."
     />
+    <link rel="icon" type="image/png" href="assets/images/logo-schoen-und-bunt.png" />
+    <link rel="apple-touch-icon" href="assets/images/logo-schoen-und-bunt.png" />
     <link
       rel="preconnect"
       href="https://fonts.googleapis.com"
@@ -53,6 +55,9 @@
                 <a class="nav-link" href="#haeuschen">Häuschen</a>
               </li>
               <li class="nav-item">
+                <a class="nav-link" href="#bewertungen">Bewertungen</a>
+              </li>
+              <li class="nav-item">
                 <a class="nav-link" href="#instagram">Instagram</a>
               </li>
               <li class="nav-item">
@@ -60,6 +65,9 @@
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="impressum.html">Impressum</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="datenschutz.html">Datenschutz</a>
               </li>
             </ul>
           </div>
@@ -105,13 +113,49 @@
               Bei Schön & Bunt findest du ausgewählte Geschenkideen, kreative Deko und nette
               Mitbringsel - direkt in Hamm Berge.
             </p>
-            <img
-              src="assets/images/geschenkhaeuschen.jpg"
-              alt="Mein kleines Geschenkhäuschen mit Geschenkideen"
-              class="haeuschen-photo mt-3"
-              loading="lazy"
-            />
+            <picture>
+              <source srcset="assets/images/geschenkhaeuschen.webp" type="image/webp" />
+              <img
+                src="assets/images/geschenkhaeuschen.jpg"
+                alt="Mein kleines Geschenkhäuschen mit Geschenkideen"
+                class="haeuschen-photo mt-3"
+                loading="lazy"
+                width="765"
+                height="1020"
+              />
+            </picture>
           </article>
+        </div>
+      </section>
+
+      <section id="bewertungen" class="section-space pt-0">
+        <div class="container">
+          <div class="section-head d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+              <span class="eyebrow">Google Bewertungen</span>
+              <h2>Was Kundinnen und Kunden sagen</h2>
+            </div>
+            <a
+              href="https://www.google.com/search?q=Sch%C3%B6n+%26+Bunt+Rezensionen"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline-light"
+            >Alle auf Google ansehen</a>
+          </div>
+
+          <div class="review-box reveal">
+            <div class="review-meta">
+              <strong id="googleRating">5,0</strong>
+              <span id="googleReviewCount">Google Rezensionen</span>
+            </div>
+            <div class="review-slider" id="reviewSlider" aria-live="polite">
+              <article class="review-card active">
+                <div class="review-stars">★★★★★</div>
+                <p id="reviewText">Bewertungen werden geladen...</p>
+                <small id="reviewAuthor">Google</small>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -166,7 +210,10 @@
     <footer class="py-4">
       <div class="container d-flex flex-wrap justify-content-between gap-2">
         <small>© <span id="year"></span> Schön & Bunt</small>
-        <a href="impressum.html">Impressum</a>
+        <div class="d-flex gap-3">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </div>
       </div>
     </footer>
 
@@ -175,6 +222,14 @@
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
+    <script src="config.js"></script>
+    <script>
+      window.SB_GOOGLE_CONFIG = window.SB_GOOGLE_CONFIG || {
+        apiKey: "",
+        placeId: "ChIJe3tm40hxuUcRA4V5fZaz4Uk",
+        placeQuery: "Schön & Bunt, Christinenweg 25, 59069 Hamm",
+      };
+    </script>
     <script src="script.js"></script>
   </body>
 </html>

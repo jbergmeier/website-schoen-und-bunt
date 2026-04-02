@@ -157,6 +157,64 @@ a:hover {
   padding: 0.75rem;
 }
 
+.review-box {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+.review-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.review-meta strong {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.review-meta span {
+  color: var(--muted);
+}
+
+.review-slider {
+  position: relative;
+  min-height: 150px;
+}
+
+.review-card {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 380ms ease, transform 380ms ease;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.review-card.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.review-stars {
+  color: #f09462;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.45rem;
+}
+
+.review-card p {
+  color: var(--text);
+  margin: 0 0 0.6rem;
+}
+
+.review-card small {
+  color: var(--muted);
+}
+
 .insta-embed iframe {
   width: 100%;
   height: 640px;
@@ -228,5 +286,9 @@ footer a {
 @media (max-width: 575.98px) {
   .insta-embed iframe {
     height: 500px;
+  }
+
+  .review-slider {
+    min-height: 200px;
   }
 }

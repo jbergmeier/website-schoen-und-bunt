@@ -13,3 +13,119 @@ const observer = new IntersectionObserver(
 );
 
 document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+const DEFAULT_REVIEW = {
+  text: "Live-Bewertungen werden nach dem Eintragen des Google API Keys geladen.",
+  author: "Google",
+};
+
+function sanitizeText(value) {
+  return String(value || "").replace(/\s+/g, " ").trim();
+}
+
+function renderReviews(reviews) {
+  const slider = document.getElementById("reviewSlider");
+  if (!slider) return;
+
+  const validReviews = reviews
+    .filter((review) => Number(review.rating) >= 5)
+    .map((review) => ({
+      text: sanitizeText(review.text),
+      author: sanitizeText(review.author_name || "Google"),
+    }))
+    .filter((review) => review.text.length > 0);
+
+  const data = validReviews.length ? validReviews : [DEFAULT_REVIEW];
+  slider.innerHTML = data
+    .map(
+      (review, index) => `
+        <article class="review-card ${index === 0 ? "active" : ""}">
+          <div class="review-stars">★★★★★</div>
+          <p>${review.text}</p>
+          <small>${review.author}</small>
+        </article>
+      `
+    )
+    .join("");
+
+  if (data.length < 2) return;
+
+  let currentIndex = 0;
+  const cards = [...slider.querySelectorAll(".review-card")];
+  setInterval(() => {
+    cards[currentIndex].classList.remove("active");
+    currentIndex = (currentIndex + 1) % cards.length;
+    cards[currentIndex].classList.add("active");
+  }, 4500);
+}
+
+function updateMeta(rating, count) {
+  const ratingElement = document.getElementById("googleRating");
+  const countElement = document.getElementById("googleReviewCount");
+  if (ratingElement && rating) ratingElement.textContent = String(rating).replace(".", ",");
+  if (countElement && typeof count === "number") {
+    countElement.textContent = `${count} Google Rezensionen`;
+  }
+}
+
+function initGoogleReviews() {
+  const config = window.SB_GOOGLE_CONFIG || {};
+  const { apiKey, placeId, placeQuery } = config;
+  if (!apiKey || (!placeId && !placeQuery)) {
+    renderReviews([DEFAULT_REVIEW]);
+    return;
+  }
+
+  window.__initGooglePlaces = () => {
+    const helper = document.createElement("div");
+    const map = new google.maps.Map(helper, { center: { lat: 51.6739, lng: 7.815 }, zoom: 15 });
+    const service = new google.maps.places.PlacesService(map);
+
+    const loadPlaceDetails = (resolvedPlaceId) => {
+      service.getDetails(
+        {
+          placeId: resolvedPlaceId,
+          fields: ["rating", "user_ratings_total", "reviews"],
+          reviewsSort: "newest",
+        },
+        (place, detailStatus) => {
+          if (detailStatus !== google.maps.places.PlacesServiceStatus.OK || !place) {
+            renderReviews([DEFAULT_REVIEW]);
+            return;
+          }
+
+          updateMeta(place.rating, place.user_ratings_total);
+          renderReviews(place.reviews || []);
+        }
+      );
+    };
+
+    if (placeId) {
+      loadPlaceDetails(placeId);
+      return;
+    }
+
+    service.findPlaceFromQuery(
+      {
+        query: placeQuery,
+        fields: ["place_id"],
+      },
+      (results, status) => {
+        if (status !== google.maps.places.PlacesServiceStatus.OK || !results?.[0]?.place_id) {
+          renderReviews([DEFAULT_REVIEW]);
+          return;
+        }
+
+        loadPlaceDetails(results[0].place_id);
+      }
+    );
+  };
+
+  const script = document.createElement("script");
+  script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&callback=__initGooglePlaces`;
+  script.async = true;
+  script.defer = true;
+  document.head.appendChild(script);
+}
+
+initGoogleReviews();

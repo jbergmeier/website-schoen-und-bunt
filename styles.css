@@ -134,6 +134,13 @@ a:hover {
   padding: 1.5rem;
 }
 
+.haeuschen-photo {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid var(--stroke);
+  box-shadow: 0 10px 24px rgba(145, 92, 190, 0.12);
+}
+
 .simple-card p,
 .contact-box p {
   color: var(--muted);

@@ -135,12 +135,25 @@ a:hover {
 }
 
 .haeuschen-photo {
-  width: min(100%, 420px);
+  width: 100%;
+  max-width: 460px;
   height: auto;
   display: block;
+  margin: 0 auto;
   border-radius: 0.9rem;
   border: 1px solid var(--stroke);
   box-shadow: 0 10px 24px rgba(145, 92, 190, 0.12);
+}
+
+.haeuschen-box {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 1.15rem;
+  padding: 1rem;
+}
+
+.haeuschen-text p {
+  color: var(--muted);
 }
 
 .simple-card p,

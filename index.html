@@ -108,24 +108,31 @@
               <h2>Was Kundinnen und Kunden sagen</h2>
             </div>
             <a
+              id="google-reviews-external-link"
               href="https://www.google.com/search?q=Sch%C3%B6n+%26+Bunt+Rezensionen"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-outline-light"
+              hidden
             >Alle auf Google ansehen</a>
           </div>
 
           <div class="review-box reveal">
-            <div class="review-meta">
-              <strong id="googleRating">5,0</strong>
-              <span id="googleReviewCount">Google Rezensionen</span>
-            </div>
-            <div class="review-slider" id="reviewSlider" aria-live="polite">
-              <article class="review-card active">
-                <div class="review-stars">★★★★★</div>
-                <p id="reviewText">Bewertungen werden geladen...</p>
-                <small id="reviewAuthor">Google</small>
-              </article>
+            <p id="google-consent-notice" class="embed-placeholder mb-0">
+              Google-Bewertungen werden erst geladen, wenn du optionale Inhalte unten akzeptierst.
+            </p>
+            <div id="google-reviews-ui" hidden>
+              <div class="review-meta">
+                <strong id="googleRating">5,0</strong>
+                <span id="googleReviewCount">Google Rezensionen</span>
+              </div>
+              <div class="review-slider" id="reviewSlider" aria-live="polite">
+                <article class="review-card active">
+                  <div class="review-stars">★★★★★</div>
+                  <p id="reviewText">Bewertungen werden geladen...</p>
+                  <small id="reviewAuthor">Google</small>
+                </article>
+              </div>
             </div>
           </div>
         </div>
@@ -146,13 +153,19 @@
             >@sb_schoenundbunt öffnen</a>
           </div>
           <div class="insta-embed reveal">
+            <div id="insta-placeholder" class="embed-placeholder">
+              Der Instagram-Feed wird erst angezeigt, wenn du optionale Inhalte im Cookie-Hinweis
+              akzeptierst.
+            </div>
             <iframe
+              id="insta-iframe"
               title="Instagram Profil Feed"
-              src="https://www.instagram.com/sb_schoenundbunt/embed"
+              data-src="https://www.instagram.com/sb_schoenundbunt/embed"
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
+              hidden
             ></iframe>
-            <p class="embed-note">
+            <p id="insta-embed-note" class="embed-note" hidden>
               Falls dein Browser die Einbettung blockiert, öffne den Feed direkt auf Instagram.
             </p>
           </div>
@@ -179,6 +192,28 @@
         </div>
       </section>
     </main>
+
+    <div
+      id="cookie-banner"
+      class="cookie-banner"
+      role="dialog"
+      aria-label="Cookie- und Einwilligungshinweis"
+      hidden
+    >
+      <div class="cookie-banner-inner container">
+        <p class="cookie-banner-text mb-0">
+          Für eingebettete Inhalte von <strong>Instagram</strong> und <strong>Google</strong>
+          (Bewertungen) setzen wir externe Dienste ein. Diese werden erst nach deiner Zustimmung
+          geladen. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.
+        </p>
+        <div class="cookie-banner-actions">
+          <button type="button" class="btn btn-sm btn-primary" id="cookie-accept">Akzeptieren</button>
+          <button type="button" class="btn btn-sm btn-outline-light" id="cookie-decline">
+            Ablehnen
+          </button>
+        </div>
+      </div>
+    </div>
 
     <footer class="py-4">
       <div class="container d-flex flex-wrap justify-content-between gap-2">

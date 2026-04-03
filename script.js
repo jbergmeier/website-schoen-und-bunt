@@ -128,4 +128,63 @@ function initGoogleReviews() {
   document.head.appendChild(script);
 }
 
-initGoogleReviews();
+const SB_CONSENT_KEY = "sb_cookie_consent";
+
+function sbHideCookieBanner() {
+  document.body.classList.remove("cookie-banner-open");
+  const banner = document.getElementById("cookie-banner");
+  if (banner) banner.hidden = true;
+}
+
+function sbShowCookieBanner() {
+  document.body.classList.add("cookie-banner-open");
+  const banner = document.getElementById("cookie-banner");
+  if (banner) banner.hidden = false;
+}
+
+function sbActivateThirdParty() {
+  const notice = document.getElementById("google-consent-notice");
+  const ui = document.getElementById("google-reviews-ui");
+  const ext = document.getElementById("google-reviews-external-link");
+  if (notice) notice.hidden = true;
+  if (ui) ui.hidden = false;
+  if (ext) ext.hidden = false;
+
+  const iframe = document.getElementById("insta-iframe");
+  const instaPh = document.getElementById("insta-placeholder");
+  const instaNote = document.getElementById("insta-embed-note");
+  if (iframe?.dataset.src) {
+    iframe.removeAttribute("hidden");
+    iframe.src = iframe.dataset.src;
+  }
+  if (instaPh) instaPh.hidden = true;
+  if (instaNote) instaNote.hidden = false;
+
+  initGoogleReviews();
+}
+
+function sbInitCookieConsent() {
+  const stored = localStorage.getItem(SB_CONSENT_KEY);
+  if (stored === "accepted") {
+    sbActivateThirdParty();
+    return;
+  }
+  if (stored === "rejected") {
+    return;
+  }
+
+  sbShowCookieBanner();
+
+  document.getElementById("cookie-accept")?.addEventListener("click", () => {
+    localStorage.setItem(SB_CONSENT_KEY, "accepted");
+    sbHideCookieBanner();
+    sbActivateThirdParty();
+  });
+
+  document.getElementById("cookie-decline")?.addEventListener("click", () => {
+    localStorage.setItem(SB_CONSENT_KEY, "rejected");
+    sbHideCookieBanner();
+  });
+}
+
+sbInitCookieConsent();

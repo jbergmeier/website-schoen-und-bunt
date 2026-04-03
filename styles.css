@@ -25,6 +25,10 @@ body {
   overflow-x: hidden;
 }
 
+body.cookie-banner-open {
+  padding-bottom: 5.5rem;
+}
+
 h1,
 h2,
 h3,
@@ -286,4 +290,56 @@ footer a {
   .review-slider {
     min-height: 200px;
   }
+}
+
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1080;
+  padding: 0.85rem 0;
+  background: rgba(255, 253, 250, 0.97);
+  border-top: 1px solid var(--stroke);
+  box-shadow: 0 -8px 28px rgba(95, 47, 159, 0.12);
+}
+
+.cookie-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cookie-banner-text {
+  flex: 1 1 280px;
+  max-width: 52rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.cookie-banner-text a {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.embed-placeholder {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border: 1px dashed var(--stroke);
+  border-radius: 0.8rem;
+  background: #fdf8ff;
 }

@@ -128,6 +128,26 @@ function initGoogleReviews() {
   document.head.appendChild(script);
 }
 
+function initGoogleAnalytics() {
+  const config = window.SB_GOOGLE_CONFIG || {};
+  const { analyticsId } = config;
+  if (!analyticsId || window.__sbAnalyticsInitialized) return;
+  window.__sbAnalyticsInitialized = true;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  window.gtag = gtag;
+  gtag("js", new Date());
+  gtag("config", analyticsId, { anonymize_ip: true });
+
+  const script = document.createElement("script");
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analyticsId)}`;
+  script.async = true;
+  document.head.appendChild(script);
+}
+
 const SB_CONSENT_KEY = "sb_cookie_consent";
 
 function sbHideCookieBanner() {
@@ -161,6 +181,7 @@ function sbActivateThirdParty() {
   if (instaNote) instaNote.hidden = false;
 
   initGoogleReviews();
+  initGoogleAnalytics();
 }
 
 function sbInitCookieConsent() {
